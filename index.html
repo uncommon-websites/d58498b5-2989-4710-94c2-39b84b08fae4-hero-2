@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juicebox Hero Recreation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Roboto Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#1a1a1a',
+                            purple: '#9333ea',
+                            lightPurple: '#f3e8ff',
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': 'radial-gradient(#d8b4fe 1.5px, transparent 1.5px)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Typography Utilities */
+        .text-balance { text-wrap: balance; }
+        .text-pretty { text-wrap: pretty; }
+        
+        /* Custom Background Pattern */
+        .bg-dots {
+            background-image: radial-gradient(#d8b4fe 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 100%);
+        }
+
+        /* Animation keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+                filter: blur(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Base animation class - ease-out for entering elements */
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+
+        .animate-scale-in {
+            opacity: 0;
+            animation: scaleIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+
+        /* Staggered delays for sequential reveals */
+        .delay-0 { animation-delay: 0ms; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-600 { animation-delay: 600ms; }
+        .delay-700 { animation-delay: 700ms; }
+
+        /* Accessibility: Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in-up,
+            .animate-fade-in,
+            .animate-scale-in {
+                animation: none;
+                opacity: 1;
+                transform: none;
+                filter: none;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-900 bg-white overflow-x-hidden">
+
+    <!-- Top Notification Bar -->
+    <div class="bg-black text-white text-[11px] sm:text-xs py-2.5 text-center font-sans animate-fade-in delay-0 relative z-50">
+        <span class="opacity-90">Juicebox raises $36M led by Sequoia Capital</span> 
+        <span class="mx-1 opacity-60">&rarr;</span> 
+        <a href="#" class="opacity-90 hover:opacity-100 hover:underline">Read More</a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="border-b border-gray-100 bg-white/95 backdrop-blur-sm sticky top-0 z-40 animate-fade-in delay-100">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Left Side: Logo & Links -->
+            <div class="flex items-center gap-8 lg:gap-12">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-black">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="font-bold text-xl tracking-tight text-black">Juicebox</span>
+                </a>
+
+                <!-- Desktop Nav Links (Left) -->
+                <div class="hidden lg:flex items-center gap-6">
+                    <button class="text-[11px] font-semibold text-gray-500 hover:text-black uppercase tracking-wider flex items-center gap-1 transition-colors">
+                        Features
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <a href="#" class="text-[11px] font-semibold text-gray-500 hover:text-black uppercase tracking-wider transition-colors">Pricing</a>
+                    <button class="text-[11px] font-semibold text-gray-500 hover:text-black uppercase tracking-wider flex items-center gap-1 transition-colors">
+                        Resources
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <a href="#" class="text-[11px] font-semibold text-gray-500 hover:text-black uppercase tracking-wider transition-colors">Customers</a>
+                </div>
+            </div>
+
+            <!-- Right Side: Auth & CTA -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#" class="text-xs font-mono font-medium text-gray-600 hover:text-black transition-colors uppercase tracking-tight">Sign In</a>
+                <a href="#" class="text-xs font-mono font-medium text-gray-600 hover:text-black transition-colors uppercase tracking-tight">Book a Demo</a>
+                <a href="#" class="bg-[#1a1a1a] text-white text-xs font-mono font-medium px-5 py-2.5 rounded-sm hover:bg-black transition-colors uppercase tracking-tight shadow-sm">Try for Free</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden p-2 text-gray-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="relative overflow-hidden">
+        <!-- Background Effects -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <!-- Dot Pattern -->
+            <div class="absolute inset-0 bg-dots opacity-60 animate-fade-in delay-200"></div>
+            <!-- Purple Glow at Bottom -->
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-gradient-to-t from-purple-100/80 via-purple-50/40 to-transparent blur-3xl opacity-60"></div>
+            <!-- Side Fade -->
+            <div class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white to-transparent"></div>
+            <div class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white to-transparent"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 md:pt-28 md:pb-24 flex flex-col items-center text-center">
+            
+            <!-- Badge -->
+            <div class="animate-fade-in-up delay-200 mb-8">
+                <a href="#" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-purple-50 border border-purple-200 text-[10px] sm:text-[11px] font-mono font-medium text-purple-700 hover:bg-purple-100 transition-colors uppercase tracking-wide group">
+                    <span class="font-bold">New</span>
+                    <span class="text-purple-300">|</span>
+                    <span>Try Juicebox Agents</span>
+                    <span class="group-hover:translate-x-0.5 transition-transform duration-200">&rsaquo;</span>
+                </a>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="animate-fade-in-up delay-300 text-balance text-5xl sm:text-6xl md:text-7xl lg:text-[5rem] font-medium tracking-tight text-gray-900 leading-[1.05] max-w-5xl mb-6">
+                Win the talent war.
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="animate-fade-in-up delay-400 text-pretty text-lg sm:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto mb-10">
+                Juicebox is the <strong class="text-gray-900 font-semibold">AI Recruiting Platform</strong> that understands who you're looking for. Level up your team with Search, CRM, and Agents.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="animate-fade-in-up delay-500 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                <a href="#" class="w-full sm:w-auto bg-[#1a1a1a] text-white text-xs font-mono font-medium px-8 py-3.5 rounded-sm hover:bg-black transition-all uppercase tracking-tight shadow-lg hover:shadow-xl hover:-translate-y-0.5 text-center">
+                    Try for Free
+                </a>
+                <a href="#" class="w-full sm:w-auto bg-white text-gray-900 border border-gray-200 text-xs font-mono font-medium px-8 py-3.5 rounded-sm hover:bg-gray-50 hover:border-gray-300 transition-all uppercase tracking-tight text-center">
+                    Book a Demo
+                </a>
+            </div>
+        </div>
+
+        <!-- Logos Section -->
+        <div class="relative z-10 border-t border-gray-100/50 bg-white/30 backdrop-blur-[2px]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-wrap justify-center md:justify-between items-center gap-8 md:gap-12 opacity-60 grayscale animate-fade-in delay-600">
+                    <!-- Using placehold.co images styled to look like logos -->
+                    <!-- Flexport -->
+                    <img src="https://imolwncbqxugevwmleed.supabase.co/storage/v1/object/public/public-assets/hero-images/d58498b5-2989-4710-94c2-39b84b08fae4/hero-2-img-0-1773342497374.png" alt="Flexport" class="h-6 md:h-7 w-auto object-contain mix-blend-multiply">
+                    
+                    <!-- Ramp -->
+                    <div class="flex items-center gap-1">
+                        <img src="https://imolwncbqxugevwmleed.supabase.co/storage/v1/object/public/public-assets/hero-images/d58498b5-2989-4710-94c2-39b84b08fae4/hero-2-img-1-1773342497087.png" alt="Ramp" class="h-6 md:h-7 w-auto object-contain mix-blend-multiply">
+                        <div class="w-0 h-0 border-l-[6px] border-l-transparent border-b-[10px] border-b-gray-800 rotate-12"></div>
+                    </div>
+
+                    <!-- Verkada -->
+                    <div class="flex items-center gap-2">
+                        <div class="w-5 h-5 bg-gray-800 transform rotate-45"></div>
+                        <img src="https://imolwncbqxugevwmleed.supabase.co/storage/v1/object/public/public-assets/hero-images/d58498b5-2989-4710-94c2-39b84b08fae4/hero-2-img-2-1773342496998.png" alt="Verkada" class="h-6 md:h-7 w-auto object-contain mix-blend-multiply">
+                    </div>
+
+                    <!-- Perplexity -->
+                    <div class="flex items-center gap-2">
+                        <div class="grid grid-cols-2 gap-0.5">
+                            <div class="w-2 h-2 border border-gray-800"></div>
+                            <div class="w-2 h-2 border border-gray-800"></div>
+                            <div class="w-2 h-2 border border-gray-800"></div>
+                            <div class="w-2 h-2 border border-gray-800"></div>
+                        </div>
+                        <img src="https://placehold.co/110x30/transparent/333333?text=perplexity&font=lato" alt="Perplexity" class="h-5 md:h-6 w-auto object-contain mix-blend-multiply">
+                    </div>
+
+                    <!-- Quora -->
+                    <img src="https://placehold.co/90x30/transparent/333333?text=Quora&font=merriweather" alt="Quora" class="h-6 md:h-7 w-auto object-contain mix-blend-multiply">
+
+                    <!-- Cursor -->
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 border-2 border-gray-800 transform rotate-45"></div>
+                        <img src="https://placehold.co/90x30/transparent/333333?text=CURSOR&font=oswald" alt="Cursor" class="h-5 md:h-6 w-auto object-contain mix-blend-multiply">
+                    </div>
+
+                    <!-- Anyscale -->
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 rounded-full border-2 border-gray-800"></div>
+                        <img src="https://placehold.co/100x30/transparent/333333?text=Anyscale&font=raleway" alt="Anyscale" class="h-5 md:h-6 w-auto object-contain mix-blend-multiply">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Dark Section (Hint of next section) -->
+    <div class="bg-[#321846] h-24 w-full animate-fade-in delay-700"></div>
+
+</body>
+</html>
