@@ -1,0 +1,2 @@
+# d58498b5-2989-4710-94c2-39b84b08fae4-hero-2
+Hero section variant 2 for d58498b5-2989-4710-94c2-39b84b08fae4
